@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SingularityAnalysis.mem_Delta_iff_arg",
+    "SingularityAnalysis.lamGen_eq",
+    "SingularityAnalysis.proposition1",
+    "SingularityAnalysis.eq2_2",
+    "SingularityAnalysis.transfer_bigO",
+    "SingularityAnalysis.transfer_littleO",
+    "SingularityAnalysis.transfer_sim_littleO",
+    "SingularityAnalysis.transfer_isEquivalent",
+    "SingularityAnalysis.transfer_sum",
+    "SingularityAnalysis.theorem2",
+    "SingularityAnalysis.corollary4",
+    "SingularityAnalysis.theorem3A",
+    "SingularityAnalysis.theorem3B",
+    "SingularityAnalysis.E3B_polynomial",
+    "SingularityAnalysis.corollary5",
+    "SingularityAnalysis.corollary6",
+    "SingularityAnalysis.transfer_large",
+    "SingularityAnalysis.theorem5_bigO",
+    "SingularityAnalysis.theorem5_littleO",
+    "SingularityAnalysis.theorem5_isEquivalent",
+    "SingularityAnalysis.theorem5_bigO_weak",
+    "SingularityAnalysis.theorem5_littleO_weak",
+    "SingularityAnalysis.theorem5_isEquivalent_weak",
+    "SingularityAnalysis.darboux_lemma",
+    "SingularityAnalysis.twoRegular_isEquivalent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
