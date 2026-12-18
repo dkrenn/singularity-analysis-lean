@@ -53,7 +53,7 @@ deviations, is documented below and in `lean/formalization.yaml`.
 
 - **Coefficients:** $`[z^{n}]f := f^{(n)}(0)/n!`$ (`coeff` in `Basic.lean`), for every $`f\colon\mathbb{C}\to\mathbb{C}`$; for $`f`$ analytic at $`0`$ this is the Taylor coefficient.
 
-- **$`\Delta`$-domain:** open, $`\Delta(\varphi,\eta)=\{z : |z|<1+\eta,\ (\mathrm{Re}\,z-1)\sin\varphi<|\mathrm{Im}\,z|\cos\varphi\}`$ (`Delta`); this is the same as $`\{|z|<1+\eta,\ z\neq1,\ |\mathrm{Arg}(z-1)|>\varphi\}`$ (`mem_Delta_iff_arg`). The hypothesis is always $`\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)`$ with $`0<\varphi<\pi/2`$, $`\eta>0`$. The paper requires analyticity on the closed set $`\Delta\setminus\{1\}`$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
+- **$`\Delta`$-domain:** open, $`\Delta(\varphi,\eta)=\{z : |z|\lt1+\eta,\ (\mathrm{Re}\,z-1)\sin\varphi\lt|\mathrm{Im}\,z|\cos\varphi\}`$ (`Delta`); this is the same as $`\{|z|\lt1+\eta,\ z\neq1,\ |\mathrm{Arg}(z-1)|\gt\varphi\}`$ (`mem_Delta_iff_arg`). The hypothesis is always $`\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)`$ with $`0\lt\varphi\lt\pi/2`$, $`\eta\gt0`$. The paper requires analyticity on the closed set $`\Delta\setminus\{1\}`$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
 
 - **Asymptotics:** $`f\ \texttt{=O[}\mathcal N\texttt{[Delta}\;\varphi\;\eta\texttt{] 1]}\ g`$ means $`f=O(g)`$ as $`z\to1`$ in $`\Delta`$; `=O[atTop]`, `=o[atTop]`, `~[atTop]` as $`n\to\infty`$.
 
@@ -76,7 +76,7 @@ deviations, is documented below and in `lean/formalization.yaml`.
 
 **Status:** proved (for all $`\alpha\in\mathbb{C}`$), including the explicit values $`e_1,e_2,e_3`$.
 
-(2.1) is formalized exactly, $`[z^{n}](1-z)^\alpha=\prod_{j<n}(j-\alpha)/n!`$.
+(2.1) is formalized exactly, $`[z^{n}](1-z)^\alpha=\prod_{j\lt n}(j-\alpha)/n!`$.
 
 **Equation (2.2).** For all $`\alpha\in\mathbb{C}`$,
 
@@ -105,7 +105,7 @@ Proposition 1 with $`m=4`$ and $`e_1,e_2,e_3`$ from $`e_k=\sum_{l=k}^{2k}\lambd
 **Proposition 1.** Let $`\lambda_{k,l}=[v^kt^l]\,e^t(1+vt)^{-1-1/v}`$ and $`e_k(\alpha)=\sum_{l=k}^{2k}\lambda_{k,l}\,(\alpha+1)(\alpha+2)\cdots(\alpha+l)`$. Then for *all* $`\alpha\in\mathbb{C}`$ and all $`m\in\mathbb{N}`$
 
 ```math
-[z^{n}](1-z)^\alpha=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}\sum_{k<m}\frac{e_k(\alpha)}{n^k}
+[z^{n}](1-z)^\alpha=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}\sum_{k\lt m}\frac{e_k(\alpha)}{n^k}
 +O\bigl(n^{-\mathrm{Re}\,\alpha-1-m}\bigr),
 ```
 
@@ -136,7 +136,7 @@ f=O(|1-z|^\alpha)\ (z\to1\text{ in }\Delta),\ \alpha\in\mathbb{R}
 
 **Deviation in the proof.**
 
-The paper integrates over a circle of radius $`1/n`$ around $`1`$, two rays and an outer circular arc. Formalized is a *$`\Delta`$-contour*: apex $`1-1/n`$, two segments to a fixed point $`P`$ resp. $`\bar P`$ with $`\mathrm{Re}\,P>1`$, arc $`|z|=|P|`$. Cauchy’s formula for this contour (`coeff_eq_deltaContourInt`) only needs an explicit primitive on the star-shaped $`\Delta`$-domain. The step “local $`O`$ $`\Rightarrow`$ global $`O`$” (2.7) is `exists_global_bound`. The estimates (2.9)–(2.14) are the same (`edge_bounds`, `one_div_pow_le_exp`, `integral_edge_le`).
+The paper integrates over a circle of radius $`1/n`$ around $`1`$, two rays and an outer circular arc. Formalized is a *$`\Delta`$-contour*: apex $`1-1/n`$, two segments to a fixed point $`P`$ resp. $`\bar P`$ with $`\mathrm{Re}\,P\gt1`$, arc $`|z|=|P|`$. Cauchy’s formula for this contour (`coeff_eq_deltaContourInt`) only needs an explicit primitive on the star-shaped $`\Delta`$-domain. The step “local $`O`$ $`\Rightarrow`$ global $`O`$” (2.7) is `exists_global_bound`. The estimates (2.9)–(2.14) are the same (`edge_bounds`, `one_div_pow_le_exp`, `integral_edge_le`).
 
 **Second proof with the paper’s contour.**
 
@@ -179,9 +179,9 @@ Corollary 1 applied to $`f-K(1-z)^\alpha`$, together with the leading term of (
 **Status:** proved; slightly generalized.
 
 ```math
-f=\sum_{j<m}c_j(1-z)^{\alpha_j}+O(|1-z|^A)
+f=\sum_{j\lt m}c_j(1-z)^{\alpha_j}+O(|1-z|^A)
 \;\Longrightarrow\;
-[z^{n}]f=\sum_{j<m}c_j\,[z^{n}](1-z)^{\alpha_j}+O(n^{-A-1}),
+[z^{n}]f=\sum_{j\lt m}c_j\,[z^{n}](1-z)^{\alpha_j}+O(n^{-A-1}),
 ```
 
 i.e. the form (2.27b) with exact binomial coefficients; $`c_j,\alpha_j\in\mathbb{C}`$ arbitrary (no ordering of the $`\alpha_j`$ needed), $`A\in\mathbb{R}`$.
@@ -189,11 +189,11 @@ i.e. the form (2.27b) with exact binomial coefficients; $`c_j,\alpha_j\in\mathb
 **Form (2.27c).** Under the same hypothesis (`corollary3_expansion`, `PaperForms2.lean`)
 
 ```math
-[z^{n}]f=\sum_{j<m}\ \sum_{k<\lceil A-\mathrm{Re}\,\alpha_j\rceil}
+[z^{n}]f=\sum_{j\lt m}\ \sum_{k\lt\lceil A-\mathrm{Re}\,\alpha_j\rceil}
 \frac{c_j\,e_k(\alpha_j)}{\Gamma(-\alpha_j)}\,n^{-\alpha_j-k-1}+O(n^{-A-1}),
 ```
 
-i.e. a sum of terms $`c'_i n^{-\alpha'_i-1}`$ with $`\alpha'_i\in\{\alpha_j\}+\mathbb{N}`$ and $`\mathrm{Re}\,\alpha'_i<A`$, as in (2.27c), with explicitly given $`c'_i`$.
+i.e. a sum of terms $`c'_i n^{-\alpha'_i-1}`$ with $`\alpha'_i\in\{\alpha_j\}+\mathbb{N}`$ and $`\mathrm{Re}\,\alpha'_i\lt A`$, as in (2.27c), with explicitly given $`c'_i`$.
 
 **Proof.**
 
@@ -215,7 +215,7 @@ L(u)=(\log u)^\gamma(\log\log u)^\delta.
 
 **First proof (`theorem2`): weighted transfer theorem.**
 
-Instead of splitting at $`t=\log^2n`$, the following is proved in general (`transfer_bigO_weighted`, `transfer_littleO_weighted`): if $`w>0`$ is a *Potter weight*, i.e. $`w(y)\le C\max(y/x,x/y)^\kappa w(x)`$ for all $`x,y>0`$ (`PotterWeight`), then
+Instead of splitting at $`t=\log^2n`$, the following is proved in general (`transfer_bigO_weighted`, `transfer_littleO_weighted`): if $`w\gt0`$ is a *Potter weight*, i.e. $`w(y)\le C\max(y/x,x/y)^\kappa w(x)`$ for all $`x,y\gt0`$ (`PotterWeight`), then
 
 ```math
 f=O\bigl(|1-z|^\alpha w(1/|1-z|)\bigr)\;\Longrightarrow\;[z^{n}]f=O\bigl(n^{-\alpha-1}w(n)\bigr),
@@ -231,7 +231,7 @@ Contour as in the paper: circular arc $`|z-1|=1/n`$, rays $`z=1+\omega t/n`$, $`
 
 - Rays, $`1\le t\le\log^2n`$: $`M_2(n)=O(L(n))`$, more precisely $`w(n/t)\le 2^{|\gamma|+|\delta|}w(n)`$ (`eventually_logWeight_div_le`) (3.5).
 
-- Rays, $`t>\log^2n`$: crude bound for $`L`$ and $`(1+t\cos\psi/n)^{-n}\le e^3e^{-t\cos\psi/2}`$; the contribution is super-polynomially small (3.7).
+- Rays, $`t\gt\log^2n`$: crude bound for $`L`$ and $`(1+t\cos\psi/n)^{-n}\le e^3e^{-t\cos\psi/2}`$; the contribution is super-polynomially small (3.7).
 
 - Far from $`1`$ and outer arc: exponentially small (3.9).
 
@@ -258,7 +258,7 @@ Proof: $`|w^\gamma|=|w|^{\mathrm{Re}\,\gamma}e^{-\arg w\,\mathrm{Im}\,\gamma}`$ 
 
 **Status:** proved twice; statement as in the paper; additionally for $`\alpha,\gamma,\delta\in\mathbb{C}`$.
 
-The proof with the paper’s contour: given $`\varepsilon>0`$, the $`o`$-hypothesis gives $`|f(z)|\le C'|1-z|^\alpha w(1/|1-z|)`$ near $`1`$ with $`C'=\varepsilon/(2(A+1))`$; `paper_raw` with $`\varepsilon/2`$ gives $`|f_n|\le\varepsilon\,n^{-\alpha-1}w(n)`$ for large $`n`$.
+The proof with the paper’s contour: given $`\varepsilon\gt0`$, the $`o`$-hypothesis gives $`|f(z)|\le C'|1-z|^\alpha w(1/|1-z|)`$ near $`1`$ with $`C'=\varepsilon/(2(A+1))`$; `paper_raw` with $`\varepsilon/2`$ gives $`|f_n|\le\varepsilon\,n^{-\alpha-1}w(n)`$ for large $`n`$.
 
 ### Theorem 3A
 
@@ -269,7 +269,7 @@ The proof with the paper’s contour: given $`\varepsilon>0`$, the $`o`$-hypothe
 **Theorem 3A.** For all $`\alpha,\gamma\in\mathbb{C}`$ and all $`M\in\mathbb{N}`$, with $`f(z)=(1-z)^\alpha\mathsf{L}(z)^\gamma`$,
 
 ```math
-[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{k<M}
+[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{k\lt M}
 \frac{(-1)^k\binom{\gamma}{k}G_k(\alpha)}{(\log n)^k}
 +O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-M}\bigr).
 ```
@@ -290,7 +290,7 @@ As in the paper (Cauchy’s formula, Hankel contour, (3.13)–(3.17)), with the 
 
 ```math
 [z^{n}]f=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}(\log n)^\gamma
-\Bigl[\sum_{k<M}\frac{C_k}{(\log n)^k}+h(n)\Bigr],\qquad
+\Bigl[\sum_{k\lt M}\frac{C_k}{(\log n)^k}+h(n)\Bigr],\qquad
 C_k=(-1)^k\binom\gamma k\Gamma(-\alpha)G_k(\alpha),\ C_0=1,
 ```
 
@@ -307,7 +307,7 @@ in particular $`[z^{n}]f\sim n^{-\alpha-1}(\log n)^\gamma/\Gamma(-\alpha)`$. The
 ```math
 \begin{gathered}
 [z^{n}]f=n^{-\alpha-1}(\log n)^\gamma(\log\log n)^\delta
-\sum_{k<M}\frac{G_k(\alpha)\,E_k(\log\log n)}{(\log n\,\log\log n)^k}\\
+\sum_{k\lt M}\frac{G_k(\alpha)\,E_k(\log\log n)}{(\log n\,\log\log n)^k}\\
 +O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-M}(\log\log n)^{\mathrm{Re}\,\delta}\bigr).
 \end{gathered}
 ```
@@ -334,7 +334,7 @@ As for 3A. In addition: $`\mathsf{LL}`$ is defined on $`\mathbb{C}\setminus[1,\i
 
 ```math
 [z^{n}]f=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}(\log n)^\gamma(\log\log n)^\delta
-\Bigl[\sum_{k<M}\frac{e_k(\log\log n)}{(\log n\,\log\log n)^k}+h(n)\Bigr],
+\Bigl[\sum_{k\lt M}\frac{e_k(\log\log n)}{(\log n\,\log\log n)^k}+h(n)\Bigr],
 ```
 
 $`e_k(x)=\Gamma(-\alpha)G_k(\alpha)E_k(x)`$ (`e3B`), $`e_0=1`$; in particular $`[z^{n}]f\sim n^{-\alpha-1}(\log n)^\gamma(\log\log n)^\delta/\Gamma(-\alpha)`$.
@@ -348,14 +348,14 @@ $`e_k(x)=\Gamma(-\alpha)G_k(\alpha)E_k(x)`$ (`e3B`), $`e_0=1`$; in particular $`
 **Corollary 5.** Let $`\Lambda=\log\frac1{1-z}`$, $`\alpha,\gamma\in\mathbb{C}`$, $`c_j\in\mathbb{C}`$. If
 
 ```math
-f(z)-(1-z)^\alpha\Lambda^\gamma\sum_{j<m}c_j\Lambda^{-j}
+f(z)-(1-z)^\alpha\Lambda^\gamma\sum_{j\lt m}c_j\Lambda^{-j}
 =O\bigl(|1-z|^{\mathrm{Re}\,\alpha}\,|\Lambda^{\gamma-m}|\bigr)\qquad(z\to1\text{ in }\Delta),
 ```
 
 then
 
 ```math
-[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{l<m}\frac{c'_l}{(\log n)^l}
+[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{l\lt m}\frac{c'_l}{(\log n)^l}
 +O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-m}\bigr)
 ```
 
@@ -378,14 +378,14 @@ As in the paper: replacing $`\Lambda^{\gamma-j}`$ by $`\mathsf{L}^{\gamma-j}`$ c
 `corollary5_paperForm` (`PaperForms.lean`): if for $`z\in\Delta`$ near $`1`$
 
 ```math
-f(z)=(1-z)^\alpha\Lambda^\gamma\Bigl[\sum_{j<m}c_j\Lambda^{-j}+g(z)\Bigr],\qquad
+f(z)=(1-z)^\alpha\Lambda^\gamma\Bigl[\sum_{j\lt m}c_j\Lambda^{-j}+g(z)\Bigr],\qquad
 g(z)=O\bigl(|\Lambda|^{-m}\bigr),
 ```
 
 then there is $`h`$ with $`h(n)=O((\log n)^{-m})`$ and
 
 ```math
-[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\Bigl[\sum_{l<m}\frac{c'_l}{(\log n)^l}+h(n)\Bigr]
+[z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\Bigl[\sum_{l\lt m}\frac{c'_l}{(\log n)^l}+h(n)\Bigr]
 \quad\text{for large }n,
 ```
 
@@ -400,7 +400,7 @@ for all $`\alpha,\gamma\in\mathbb{C}`$. Proof: $`|(1-z)^\alpha|\le e^{\pi|\mathr
 **Corollary 6.** Let $`\Lambda=\log\frac1{1-z}`$, $`\alpha,\gamma,\delta\in\mathbb{C}`$. If
 
 ```math
-f(z)-(1-z)^\alpha\Lambda^\gamma(\log\Lambda)^\delta\sum_{j<m}c_j(\log\Lambda)^{-j}
+f(z)-(1-z)^\alpha\Lambda^\gamma(\log\Lambda)^\delta\sum_{j\lt m}c_j(\log\Lambda)^{-j}
 =O\bigl(|1-z|^{\mathrm{Re}\,\alpha}|\Lambda^\gamma|\,|(\log\Lambda)^{\delta-m}|\bigr),
 ```
 
@@ -408,7 +408,7 @@ then
 
 ```math
 [z^{n}]f=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}(\log n)^\gamma(\log\log n)^\delta
-\sum_{j<m}\frac{c_j}{(\log\log n)^j}
+\sum_{j\lt m}\frac{c_j}{(\log\log n)^j}
 +O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma}(\log\log n)^{\mathrm{Re}\,\delta-m}\bigr).
 ```
 
@@ -422,11 +422,11 @@ Replace $`\Lambda^\gamma(\log\Lambda)^{\delta-j}`$ by $`\mathsf{L}^\gamma\mathsf
 
 **Literal form (3.23).**
 
-`corollary6_paperForm` (`PaperForms.lean`): for $`\alpha\notin\mathbb{N}`$ (as in the paper) and $`\gamma,\delta\in\mathbb{C}`$: if $`f(z)=(1-z)^\alpha\Lambda^\gamma(\log\Lambda)^\delta\bigl[\sum_{j<m}c_j(\log\Lambda)^{-j}+g(z)\bigr]`$, $`g(z)=O(|\log\Lambda|^{-m})`$, then
+`corollary6_paperForm` (`PaperForms.lean`): for $`\alpha\notin\mathbb{N}`$ (as in the paper) and $`\gamma,\delta\in\mathbb{C}`$: if $`f(z)=(1-z)^\alpha\Lambda^\gamma(\log\Lambda)^\delta\bigl[\sum_{j\lt m}c_j(\log\Lambda)^{-j}+g(z)\bigr]`$, $`g(z)=O(|\log\Lambda|^{-m})`$, then
 
 ```math
 [z^{n}]f=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}(\log n)^\gamma(\log\log n)^\delta
-\Bigl[\sum_{j<m}\frac{c_j}{(\log\log n)^j}+h(n)\Bigr],\qquad h(n)=O\bigl((\log\log n)^{-m}\bigr).
+\Bigl[\sum_{j\lt m}\frac{c_j}{(\log\log n)^j}+h(n)\Bigr],\qquad h(n)=O\bigl((\log\log n)^{-m}\bigr).
 ```
 
 Here $`\alpha\notin\mathbb{N}`$ is necessary: for $`\alpha\in\mathbb{N}`$ the prefactor is $`0`$, and the bracket form cannot hold; Corollary 6 covers that case.
@@ -437,25 +437,25 @@ Here $`\alpha\notin\mathbb{N}`$ is necessary: for $`\alpha\in\mathbb{N}`$ the pr
 
 **Lean:** `transfer_large`. **File:** `LargeFunctions.lean`.
 
-**Status:** proved; hypothesis uniform on $`|z|<1`$.
+**Status:** proved; hypothesis uniform on $`|z|\lt1`$.
 
-**Theorem 4.** Let $`f`$ be analytic in $`|z|<1`$, $`\alpha<-1`$, and $`|f(z)|\le C|1-z|^\alpha`$ for *all* $`|z|<1`$. Then $`[z^{n}]f=O(n^{-\alpha-1})`$.
+**Theorem 4.** Let $`f`$ be analytic in $`|z|\lt1`$, $`\alpha\lt-1`$, and $`|f(z)|\le C|1-z|^\alpha`$ for *all* $`|z|\lt1`$. Then $`[z^{n}]f=O(n^{-\alpha-1})`$.
 
 **Deviations.**
 
-The paper says “as $`z\to1`$ in this domain”. In this local reading the theorem is false (counterexample $`f(z)=(1+z)^{-10}`$, $`\alpha=-2`$). In Flajolet–Sedgewick \[FS09, Note VI.10, p. 392\] the result appears as a note (“Transfer of large negative exponents”), with the hypothesis $`f(z)=O((1-z)^{-\alpha})`$, $`\alpha>1`$, required *in the whole of the open disc*; with $`\alpha\mapsto-\alpha`$ this is exactly the uniform version above. Alternatively, the local hypothesis of the paper suffices if $`1`$ is the only singularity on the unit circle (local version below); the counterexample has a singularity at $`z=-1`$.
+The paper says “as $`z\to1`$ in this domain”. In this local reading the theorem is false (counterexample $`f(z)=(1+z)^{-10}`$, $`\alpha=-2`$). In Flajolet–Sedgewick \[FS09, Note VI.10, p. 392\] the result appears as a note (“Transfer of large negative exponents”), with the hypothesis $`f(z)=O((1-z)^{-\alpha})`$, $`\alpha\gt1`$, required *in the whole of the open disc*; with $`\alpha\mapsto-\alpha`$ this is exactly the uniform version above. Alternatively, the local hypothesis of the paper suffices if $`1`$ is the only singularity on the unit circle (local version below); the counterexample has a singularity at $`z=-1`$.
 
 **Proof.**
 
 As in the paper, circle of radius $`1-1/n`$.
 
-**Theorem 4, local version.** Let $`f`$ be analytic on a set containing $`\{|z|\le1\}\setminus\{1\}`$ (i.e. $`1`$ is the only singularity on the unit circle), $`\alpha<-1`$, and $`f(z)=O(|1-z|^\alpha)`$ as $`z\to1`$ in $`|z|<1`$ (local hypothesis as in the paper). Then $`[z^{n}]f=O(n^{-\alpha-1})`$.
+**Theorem 4, local version.** Let $`f`$ be analytic on a set containing $`\{|z|\le1\}\setminus\{1\}`$ (i.e. $`1`$ is the only singularity on the unit circle), $`\alpha\lt-1`$, and $`f(z)=O(|1-z|^\alpha)`$ as $`z\to1`$ in $`|z|\lt1`$ (local hypothesis as in the paper). Then $`[z^{n}]f=O(n^{-\alpha-1})`$.
 
 **Lean:** `transfer_large_local`. **File:** `PaperForms2.lean`.
 
 **Proof.**
 
-Near $`1`$ the bound holds by hypothesis; on the compact set $`\{|z|\le1,\ |1-z|\ge\delta\}`$ the function $`f`$ is continuous, hence bounded, and there $`|1-z|^\alpha\ge2^\alpha`$. Hence $`|f(z)|\le C|1-z|^\alpha`$ on all of $`|z|<1`$, and the uniform version of Theorem 4 gives the claim.
+Near $`1`$ the bound holds by hypothesis; on the compact set $`\{|z|\le1,\ |1-z|\ge\delta\}`$ the function $`f`$ is continuous, hence bounded, and there $`|1-z|^\alpha\ge2^\alpha`$. Hence $`|f(z)|\le C|1-z|^\alpha`$ on all of $`|z|\lt1`$, and the uniform version of Theorem 4 gives the claim.
 
 ### Theorem 5 (slowly varying functions)
 
@@ -482,7 +482,7 @@ In the $`\sim`$-statement, $`\alpha\notin\mathbb{N}`$ is required explicitly (ot
 
 1.  (V1) and the first half of (V2) imply $`\ell(u)=uL'(u)/L(u)\to0`$ on the real axis (`SVData.tendsto_logDer`): a Cauchy estimate for $`w\mapsto L(we^{i\tau})/L(w)`$ on the circle $`|w-u|=u/4`$ gives $`|\ell(ue^{i\tau})-\ell(u)|\le32\eta`$; the fundamental theorem of calculus in the angle variable, $`L(ue^{i\theta})/L(u)-1=\int_0^\theta i\ell(ue^{i\tau})L(ue^{i\tau})/L(u)\,d\tau`$, then gives $`|\ell(u)|\le C\eta`$.
 
-2.  Grönwall: $`|L(y)-L(x)|\le|L(x)|(\max(y/x,x/y)^\kappa-1)`$ for large $`x,y`$ and every $`\kappa>0`$ (`exists_gronwall`); hence $`x\mapsto|L(\max(x,X))|`$ is a Potter weight.
+2.  Grönwall: $`|L(y)-L(x)|\le|L(x)|(\max(y/x,x/y)^\kappa-1)`$ for large $`x,y`$ and every $`\kappa\gt0`$ (`exists_gronwall`); hence $`x\mapsto|L(\max(x,X))|`$ is a Potter weight.
 
 3.  $`O`$/$`o`$: the weighted transfers from Theorem 2.
 
@@ -514,10 +514,10 @@ Choose $`\varphi=\pi/3`$ and $`u_0`$ large.
 
 **Status:** proved.
 
-**Theorem (5.1).** Let $`h`$ be analytic in $`|z|<1+\eta`$, $`\beta\in\mathbb{C}`$, and $`c_j=[s^j]\,h(1-s)`$ (Taylor coefficients of $`h`$ at $`1`$ in powers of $`1-z`$). Then for $`f(z)=h(z)(1-z)^\beta`$ and every $`J\in\mathbb{N}`$
+**Theorem (5.1).** Let $`h`$ be analytic in $`|z|\lt1+\eta`$, $`\beta\in\mathbb{C}`$, and $`c_j=[s^j]\,h(1-s)`$ (Taylor coefficients of $`h`$ at $`1`$ in powers of $`1-z`$). Then for $`f(z)=h(z)(1-z)^\beta`$ and every $`J\in\mathbb{N}`$
 
 ```math
-[z^{n}]f=\sum_{j<J}\ \sum_{k<J-j}\frac{c_j\,e_k(\beta+j)}{\Gamma(-\beta-j)}\,n^{-\beta-j-k-1}
+[z^{n}]f=\sum_{j\lt J}\ \sum_{k\lt J-j}\frac{c_j\,e_k(\beta+j)}{\Gamma(-\beta-j)}\,n^{-\beta-j-k-1}
 +O\bigl(n^{-\mathrm{Re}\,\beta-J-1}\bigr).
 ```
 
@@ -527,7 +527,7 @@ The paper says this form is “directly covered by Corollary 4 and (2.27c)”; a
 
 **Proof.**
 
-Taylor expansion $`h(1-s)=\sum_{j<J}c_js^j+s^JR(s)`$ with $`R`$ analytic (iterated `dslope`), hence $`f(z)=\sum_{j<J}c_j(1-z)^{\beta+j}+O(|1-z|^{\mathrm{Re}\,\beta+J})`$ in $`\Delta`$; then `corollary3_expansion`.
+Taylor expansion $`h(1-s)=\sum_{j\lt J}c_js^j+s^JR(s)`$ with $`R`$ analytic (iterated `dslope`), hence $`f(z)=\sum_{j\lt J}c_j(1-z)^{\beta+j}+O(|1-z|^{\mathrm{Re}\,\beta+J})`$ in $`\Delta`$; then `corollary3_expansion`.
 
 ### Example (1.1): 2-regular graphs
 
@@ -550,7 +550,7 @@ i.e. (1.1b) with $`c=-\frac5{8\sqrt\pi}`$. Proof: (5.1) with $`\beta=-\frac12`$
 
 **Status:** proved.
 
-**Lemma (5.2).** If $`g`$ is analytic in $`|z|<1`$ and $`g^{(k)}`$ extends continuously to $`|z|\le1`$, then $`[z^{n}]g=o(n^{-k})`$.
+**Lemma (5.2).** If $`g`$ is analytic in $`|z|\lt1`$ and $`g^{(k)}`$ extends continuously to $`|z|\le1`$, then $`[z^{n}]g=o(n^{-k})`$.
 
 **Deviation.**
 
@@ -558,7 +558,7 @@ i.e. (1.1b) with $`c=-\frac5{8\sqrt\pi}`$. Proof: (5.1) with $`\beta=-\frac12`$
 
 **Proof.**
 
-$`[z^{n+k}]g=[z^n]g^{(k)}\cdot n!/(n+k)!`$ and $`n!/(n+k)!\le2^k(n+k)^{-k}`$. For $`h=g^{(k)}`$ (continuous on $`|z|\le1`$) we have $`[z^n]h\to0`$ (a substitute for Riemann–Lebesgue without Fourier analysis): given $`\varepsilon>0`$, choose $`r<1`$ with $`|h(z)-h(rz)|\le\varepsilon/3`$ on $`|z|<1`$ (uniform continuity); a Cauchy estimate gives $`|1-r^n|\,|[z^n]h|\le\varepsilon/3`$, and $`r^n|[z^n]h|\le r^n\max|h|\to0`$.
+$`[z^{n+k}]g=[z^n]g^{(k)}\cdot n!/(n+k)!`$ and $`n!/(n+k)!\le2^k(n+k)^{-k}`$. For $`h=g^{(k)}`$ (continuous on $`|z|\le1`$) we have $`[z^n]h\to0`$ (a substitute for Riemann–Lebesgue without Fourier analysis): given $`\varepsilon\gt0`$, choose $`r\lt1`$ with $`|h(z)-h(rz)|\le\varepsilon/3`$ on $`|z|\lt1`$ (uniform continuity); a Cauchy estimate gives $`|1-r^n|\,|[z^n]h|\le\varepsilon/3`$, and $`r^n|[z^n]h|\le r^n\max|h|\to0`$.
 
 ### Comparison Darboux/transfer
 
@@ -588,7 +588,7 @@ $`[z^n]f(z)=\rho^{-n}[z^n]f(\rho z)`$; hence all transfers hold for a singularit
 
 **Status:** transfer step proved.
 
-**Corollary 3 with infinitely many terms.** Let $`\Omega_k\in\mathbb{C}`$, $`y_k\in\mathbb{R}`$ ($`k\in\mathbb{Z}`$) with $`\sum_k|\Omega_k|B(y_k)<\infty`$, $`B(y)=4(1+|y|)^3e^{\pi|y|/2}`$, and $`S(z)=\sum_k\Omega_k(1-z)^{iy_k}`$ analytic in $`\Delta`$. If $`f-S=O(|1-z|^A)`$ in $`\Delta`$ with $`A\le1`$, then
+**Corollary 3 with infinitely many terms.** Let $`\Omega_k\in\mathbb{C}`$, $`y_k\in\mathbb{R}`$ ($`k\in\mathbb{Z}`$) with $`\sum_k|\Omega_k|B(y_k)\lt\infty`$, $`B(y)=4(1+|y|)^3e^{\pi|y|/2}`$, and $`S(z)=\sum_k\Omega_k(1-z)^{iy_k}`$ analytic in $`\Delta`$. If $`f-S=O(|1-z|^A)`$ in $`\Delta`$ with $`A\le1`$, then
 
 ```math
 [z^{n}]f=\sum_k\Omega_k\frac{n^{-iy_k-1}}{\Gamma(-iy_k)}+O(n^{-A-1}).
@@ -596,7 +596,7 @@ $`[z^n]f(z)=\rho^{-n}[z^n]f(\rho z)`$; hence all transfers hold for a singularit
 
 **Core: uniform version of Proposition 1 on the imaginary axis.**
 
-For all $`y\in\mathbb{R}`$, $`n\ge1`$: $`\bigl|[z^n](1-z)^{iy}-n^{-iy-1}/\Gamma(-iy)\bigr|\le B(y)/n^2`$. Proof: $`[z^n](1-z)^{iy}=\frac{-iy}{n}\prod_{j<n}(1-\frac{iy}{j})`$; Euler’s limit formula $`1/\Gamma(-iy)=\lim_m(-iy)\prod_{j\le m}(1-\frac{iy}{j})\,m^{iy}`$; the partial products are bounded by $`e^{\pi|y|/2}`$ (Euler’s sine product: $`\prod(1+y^2/j^2)=\sinh(\pi y)/(\pi y)`$); for $`n\ge2(1+|y|)^2`$ the tail product $`\prod_{j=n}^m(1-\frac{iy}{j})(m/n)^{iy}`$ is $`1+O((y^2+|y|)/n)`$ (logarithms and the Euler–Mascheroni sequences); for smaller $`n`$ the trivial bound suffices.
+For all $`y\in\mathbb{R}`$, $`n\ge1`$: $`\bigl|[z^n](1-z)^{iy}-n^{-iy-1}/\Gamma(-iy)\bigr|\le B(y)/n^2`$. Proof: $`[z^n](1-z)^{iy}=\frac{-iy}{n}\prod_{j\lt n}(1-\frac{iy}{j})`$; Euler’s limit formula $`1/\Gamma(-iy)=\lim_m(-iy)\prod_{j\le m}(1-\frac{iy}{j})\,m^{iy}`$; the partial products are bounded by $`e^{\pi|y|/2}`$ (Euler’s sine product: $`\prod(1+y^2/j^2)=\sinh(\pi y)/(\pi y)`$); for $`n\ge2(1+|y|)^2`$ the tail product $`\prod_{j=n}^m(1-\frac{iy}{j})(m/n)^{iy}`$ is $`1+O((y^2+|y|)/n)`$ (logarithms and the Euler–Mascheroni sequences); for smaller $`n`$ the trivial bound suffices.
 
 **Application (6.2).**
 
@@ -611,7 +611,7 @@ i.e. (6.2b) with $`\omega(x)=\sum_k\omega_ke^{-2\pi ikx}`$.
 
 **Remarks.**
 
-(a) In (6.2a) the sum contains $`(1-z)`$; $`(1-\phi z)`$ is meant. (b) The summability condition $`\sum|\Omega_k|B(y_k)<\infty`$ is not explicit in the paper, which only speaks of a “fast converging Fourier series”. Since $`|1/\Gamma(-iy)|\approx\sqrt{|y|}\,e^{\pi|y|/2}`$, it corresponds roughly to $`\sum_k|\omega_k|(1+|k|)^{7/2}<\infty`$. (c) Analyticity of the sum in $`\Delta`$ is assumed (it is part of the statement that the expansion holds in a sector).
+(a) In (6.2a) the sum contains $`(1-z)`$; $`(1-\phi z)`$ is meant. (b) The summability condition $`\sum|\Omega_k|B(y_k)\lt\infty`$ is not explicit in the paper, which only speaks of a “fast converging Fourier series”. Since $`|1/\Gamma(-iy)|\approx\sqrt{|y|}\,e^{\pi|y|/2}`$, it corresponds roughly to $`\sum_k|\omega_k|(1+|k|)^{7/2}\lt\infty`$. (c) Analyticity of the sum in $`\Delta`$ is assumed (it is part of the statement that the expansion holds in a sector).
 
 ### Height of binary trees (6.3), (6.4)
 
@@ -627,7 +627,7 @@ If $`f(z/4)=c\log\frac1{1-z}+c_0+O(|1-z|^a)`$ in $`\Delta`$, then $`4^{-n}f_n=c/
 
 **Lean:** `kdTree_transfer`. **File:** `Applications.lean`.
 
-If $`f(z)=c(1-z)^{-\beta}+O(|1-z|^{-2})`$ in $`\Delta`$, $`\beta<3`$, then $`f_n=\frac c{\Gamma(\beta)}n^{\beta-1}+O(n)`$.
+If $`f(z)=c(1-z)^{-\beta}+O(|1-z|^{-2})`$ in $`\Delta`$, $`\beta\lt3`$, then $`f_n=\frac c{\Gamma(\beta)}n^{\beta-1}+O(n)`$.
 
 ### Common subexpressions / dags (6.6), (6.7)
 
