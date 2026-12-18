@@ -53,7 +53,7 @@ deviations, is documented below and in `lean/formalization.yaml`.
 
 - **Coefficients:** $[z^{n}]f := f^{(n)}(0)/n!$ (`coeff` in `Basic.lean`), for every $f\colon\mathbb{C}\to\mathbb{C}$; for $f$ analytic at $0$ this is the Taylor coefficient.
 
-- **$\Delta$-domain:** open, $\Delta(\varphi,\eta)=\{z : |z|<1+\eta,\ (\operatorname{Re} z-1)\sin\varphi<|\operatorname{Im} z|\cos\varphi\}$ (`Delta`); this is the same as $\{|z|<1+\eta,\ z\neq1,\ |\operatorname{Arg}(z-1)|>\varphi\}$ (`mem_Delta_iff_arg`). The hypothesis is always $\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)$ with $0<\varphi<\pi/2$, $\eta>0$. The paper requires analyticity on the closed set $\Delta\setminus\{1\}$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
+- **$\Delta$-domain:** open, $\Delta(\varphi,\eta)=\{z : |z|<1+\eta,\ (\mathrm{Re}\,z-1)\sin\varphi<|\mathrm{Im}\,z|\cos\varphi\}$ (`Delta`); this is the same as $\{|z|<1+\eta,\ z\neq1,\ |\mathrm{Arg}(z-1)|>\varphi\}$ (`mem_Delta_iff_arg`). The hypothesis is always $\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)$ with $0<\varphi<\pi/2$, $\eta>0$. The paper requires analyticity on the closed set $\Delta\setminus\{1\}$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
 
 - **Asymptotics:** $f\ \texttt{=O[}\mathcal N\texttt{[Delta}\;\varphi\;\eta\texttt{] 1]}\ g$ means $f=O(g)$ as $z\to1$ in $\Delta$; `=O[atTop]`, `=o[atTop]`, `~[atTop]` as $n\to\infty$.
 
@@ -84,7 +84,7 @@ deviations, is documented below and in `lean/formalization.yaml`.
 \begin{gathered}
 [z^{n}](1-z)^\alpha=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}\Bigl(1+\frac{\alpha(\alpha+1)}{2n}
 +\frac{\alpha(\alpha+1)(\alpha+2)(3\alpha+1)}{24n^2}\\
-+\frac{\alpha^2(\alpha+1)^2(\alpha+2)(\alpha+3)}{48n^3}\Bigr)+O\bigl(n^{-\operatorname{Re}\alpha-5}\bigr).
++\frac{\alpha^2(\alpha+1)^2(\alpha+2)(\alpha+3)}{48n^3}\Bigr)+O\bigl(n^{-\mathrm{Re}\,\alpha-5}\bigr).
 \end{gathered}
 ```
 
@@ -94,7 +94,7 @@ In the paper the error appears as $O(n^{-4})$ inside the bracket; for $\alpha\no
 
 **Proof.**
 
-Proposition 1 with $m=4$ and $e_1,e_2,e_3$ from $e_k=\sum_{l=k}^{2k}\lambda_{k,l}(\alpha+1)\cdots(\alpha+l)$. The $\lambda_{k,l}$ for $k\le3$ are computed from the closed form $\lambda_{k,l}=[u^k]\,A(u)^{l-k}(1+u)^{-1}/(l-k)!$, $A(u)=1-\log(1+u)/u$ (`lamCoeff_eq`): $\lambda_{1,1}=-1$, $\lambda_{1,2}=\frac12$; $\lambda_{2,2}=1$, $\lambda_{2,3}=-\frac56$, $\lambda_{2,4}=\frac18$; $\lambda_{3,3}=-1$, $\lambda_{3,4}=\frac{13}{12}$, $\lambda_{3,5}=-\frac7{24}$, $\lambda_{3,6}=\frac1{48}$. For this a Cauchy product formula $[u^n](fg)=\sum_{i\le n}[u^i]f\,[u^{n-i}]g$ for $f,g$ analytic at $0$ was proved (`coeff_mul`, via $\operatorname{dslope}$), together with $[u^n]\log(1+u)=-(-1)^n/n$ from Mathlib.
+Proposition 1 with $m=4$ and $e_1,e_2,e_3$ from $e_k=\sum_{l=k}^{2k}\lambda_{k,l}(\alpha+1)\cdots(\alpha+l)$. The $\lambda_{k,l}$ for $k\le3$ are computed from the closed form $\lambda_{k,l}=[u^k]\,A(u)^{l-k}(1+u)^{-1}/(l-k)!$, $A(u)=1-\log(1+u)/u$ (`lamCoeff_eq`): $\lambda_{1,1}=-1$, $\lambda_{1,2}=\frac12$; $\lambda_{2,2}=1$, $\lambda_{2,3}=-\frac56$, $\lambda_{2,4}=\frac18$; $\lambda_{3,3}=-1$, $\lambda_{3,4}=\frac{13}{12}$, $\lambda_{3,5}=-\frac7{24}$, $\lambda_{3,6}=\frac1{48}$. For this a Cauchy product formula $[u^n](fg)=\sum_{i\le n}[u^i]f\,[u^{n-i}]g$ for $f,g$ analytic at $0$ was proved (`coeff_mul`, via $\mathrm{dslope}$), together with $[u^n]\log(1+u)=-(-1)^n/n$ from Mathlib.
 
 ### Proposition 1
 
@@ -106,7 +106,7 @@ Proposition 1 with $m=4$ and $e_1,e_2,e_3$ from $e_k=\sum_{l=k}^{2k}\lambda_{k,
 
 ```math
 [z^{n}](1-z)^\alpha=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}\sum_{k<m}\frac{e_k(\alpha)}{n^k}
-+O\bigl(n^{-\operatorname{Re}\alpha-1-m}\bigr),
++O\bigl(n^{-\mathrm{Re}\,\alpha-1-m}\bigr),
 ```
 
 with $e_0=1$. Moreover $[v^k]\,e^t(1+vt)^{-1-1/v}=\sum_{l=k}^{2k}\lambda_{k,l}t^l$ for all $t$, so $\lambda_{k,l}=0$ outside $k\le l\le 2k$.
@@ -137,7 +137,7 @@ f=O(|1-z|^\alpha)\ (z\to1\text{ in }\Delta),\ \alpha\in\mathbb{R}
 
 **Deviation in the proof.**
 
-The paper integrates over a circle of radius $1/n$ around $1$, two rays and an outer circular arc. Formalized is a *$\Delta$-contour*: apex $1-1/n$, two segments to a fixed point $P$ resp. $\bar P$ with $\operatorname{Re} P>1$, arc $|z|=|P|$. Cauchy’s formula for this contour (`coeff_eq_deltaContourInt`) only needs an explicit primitive on the star-shaped $\Delta$-domain. The step “local $O$ $\Rightarrow$ global $O$” (2.7) is `exists_global_bound`. The estimates (2.9)–(2.14) are the same (`edge_bounds`, `one_div_pow_le_exp`, `integral_edge_le`).
+The paper integrates over a circle of radius $1/n$ around $1$, two rays and an outer circular arc. Formalized is a *$\Delta$-contour*: apex $1-1/n$, two segments to a fixed point $P$ resp. $\bar P$ with $\mathrm{Re}\,P>1$, arc $|z|=|P|$. Cauchy’s formula for this contour (`coeff_eq_deltaContourInt`) only needs an explicit primitive on the star-shaped $\Delta$-domain. The step “local $O$ $\Rightarrow$ global $O$” (2.7) is `exists_global_bound`. The estimates (2.9)–(2.14) are the same (`edge_bounds`, `one_div_pow_le_exp`, `integral_edge_le`).
 
 **Second proof with the paper’s contour.**
 
@@ -145,7 +145,7 @@ The paper integrates over a circle of radius $1/n$ around $1$, two rays and an o
 
 **Supplement: complex $\alpha$.**
 
-`transfer_bigO_complex` (`ComplexAlpha.lean`): $f=O(|(1-z)^\alpha|)\Rightarrow[z^{n}]f=O(|n^{-\alpha-1}|)$ for $\alpha\in\mathbb{C}$ (equivalent to the real version with $\operatorname{Re}\alpha$, since $|(1-z)^\alpha|\asymp|1-z|^{\operatorname{Re}\alpha}$ in $\Delta$).
+`transfer_bigO_complex` (`ComplexAlpha.lean`): $f=O(|(1-z)^\alpha|)\Rightarrow[z^{n}]f=O(|n^{-\alpha-1}|)$ for $\alpha\in\mathbb{C}$ (equivalent to the real version with $\mathrm{Re}\,\alpha$, since $|(1-z)^\alpha|\asymp|1-z|^{\mathrm{Re}\,\alpha}$ in $\Delta$).
 
 ### Corollary 1 ($o$-transfer)
 
@@ -190,15 +190,15 @@ i.e. the form (2.27b) with exact binomial coefficients; $c_j,\alpha_j\in\mathbb
 **Form (2.27c).** Under the same hypothesis (`corollary3_expansion`, `PaperForms2.lean`)
 
 ```math
-[z^{n}]f=\sum_{j<m}\ \sum_{k<\lceil A-\operatorname{Re}\alpha_j\rceil}
+[z^{n}]f=\sum_{j<m}\ \sum_{k<\lceil A-\mathrm{Re}\,\alpha_j\rceil}
 \frac{c_j\,e_k(\alpha_j)}{\Gamma(-\alpha_j)}\,n^{-\alpha_j-k-1}+O(n^{-A-1}),
 ```
 
-i.e. a sum of terms $c'_i n^{-\alpha'_i-1}$ with $\alpha'_i\in\{\alpha_j\}+\mathbb{N}$ and $\operatorname{Re}\alpha'_i<A$, as in (2.27c), with explicitly given $c'_i$.
+i.e. a sum of terms $c'_i n^{-\alpha'_i-1}$ with $\alpha'_i\in\{\alpha_j\}+\mathbb{N}$ and $\mathrm{Re}\,\alpha'_i<A$, as in (2.27c), with explicitly given $c'_i$.
 
 **Proof.**
 
-`transfer_sum` and, for each $j$, Proposition 1 with $m=\lceil A-\operatorname{Re}\alpha_j\rceil$; the error $O(n^{-\operatorname{Re}\alpha_j-1-m})$ is $O(n^{-A-1})$.
+`transfer_sum` and, for each $j$, Proposition 1 with $m=\lceil A-\mathrm{Re}\,\alpha_j\rceil$; the error $O(n^{-\mathrm{Re}\,\alpha_j-1-m})$ is $O(n^{-A-1})$.
 
 ## Section 3: a general asymptotic scale
 
@@ -251,7 +251,7 @@ f=O\Bigl((1-z)^\alpha L\Bigl(\frac1{1-z}\Bigr)\Bigr)\;\Longrightarrow\;
 [z^{n}]f=O\bigl(n^{-\alpha-1}L(n)\bigr).
 ```
 
-Proof: $|w^\gamma|=|w|^{\operatorname{Re}\gamma}e^{-\arg w\,\operatorname{Im}\gamma}$ and $|\arg w|\le\pi$, hence $e^{-\pi|\operatorname{Im}\gamma|}\le|w^\gamma|/|w|^{\operatorname{Re}\gamma}\le e^{\pi|\operatorname{Im}\gamma|}$ (for $w\neq0$); this reduces everything to `theorem2` with $\operatorname{Re}\alpha,\operatorname{Re}\gamma,\operatorname{Re}\delta$.
+Proof: $|w^\gamma|=|w|^{\mathrm{Re}\,\gamma}e^{-\arg w\,\mathrm{Im}\,\gamma}$ and $|\arg w|\le\pi$, hence $e^{-\pi|\mathrm{Im}\,\gamma|}\le|w^\gamma|/|w|^{\mathrm{Re}\,\gamma}\le e^{\pi|\mathrm{Im}\,\gamma|}$ (for $w\neq0$); this reduces everything to `theorem2` with $\mathrm{Re}\,\alpha,\mathrm{Re}\,\gamma,\mathrm{Re}\,\delta$.
 
 ### Corollary 4
 
@@ -272,7 +272,7 @@ The proof with the paper’s contour: given $\varepsilon>0$, the $o$-hypothesis 
 ```math
 [z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{k<M}
 \frac{(-1)^k\binom{\gamma}{k}G_k(\alpha)}{(\log n)^k}
-+O\bigl(n^{-\operatorname{Re}\alpha-1}(\log n)^{\operatorname{Re}\gamma-M}\bigr).
++O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-M}\bigr).
 ```
 
 **Deviations.**
@@ -309,7 +309,7 @@ in particular $[z^{n}]f\sim n^{-\alpha-1}(\log n)^\gamma/\Gamma(-\alpha)$. The p
 \begin{gathered}
 [z^{n}]f=n^{-\alpha-1}(\log n)^\gamma(\log\log n)^\delta
 \sum_{k<M}\frac{G_k(\alpha)\,E_k(\log\log n)}{(\log n\,\log\log n)^k}\\
-+O\bigl(n^{-\operatorname{Re}\alpha-1}(\log n)^{\operatorname{Re}\gamma-M}(\log\log n)^{\operatorname{Re}\delta}\bigr).
++O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-M}(\log\log n)^{\mathrm{Re}\,\delta}\bigr).
 \end{gathered}
 ```
 
@@ -327,7 +327,7 @@ With $w=xu$ and $y=1/x$ we have $E_k(x)=x^k\,[w^k](1-w)^\gamma(1+y\,\ell(w))^\de
 
 **Proof sketch (Theorem 3B).**
 
-As for 3A. In addition: $\mathsf{LL}$ is defined on $\mathbb{C}\setminus[1,\infty)$ and takes values in the slit plane (integral representation $\mathsf{L}(z)=\int_0^1(1-tz)^{-1}dt$, hence $\operatorname{sgn}\operatorname{Im}\mathsf{L}(z)=\operatorname{sgn}\operatorname{Im} z$). On the edges, (3.19) is used; the remainder of $(1-v)^\gamma(1+\log(1-v)/x)^\delta$ in $v$ is controlled uniformly in $x=\log\log n\ge4$ by Cauchy estimates (`norm_sub_taylor_le`).
+As for 3A. In addition: $\mathsf{LL}$ is defined on $\mathbb{C}\setminus[1,\infty)$ and takes values in the slit plane (integral representation $\mathsf{L}(z)=\int_0^1(1-tz)^{-1}dt$, hence $\mathrm{sgn}\,\mathrm{Im}\,\mathsf{L}(z)=\mathrm{sgn}\,\mathrm{Im}\,z$). On the edges, (3.19) is used; the remainder of $(1-v)^\gamma(1+\log(1-v)/x)^\delta$ in $v$ is controlled uniformly in $x=\log\log n\ge4$ by Cauchy estimates (`norm_sub_taylor_le`).
 
 **Literal form.**
 
@@ -350,14 +350,14 @@ $e_k(x)=\Gamma(-\alpha)G_k(\alpha)E_k(x)$ (`e3B`), $e_0=1$; in particular $[z^{n
 
 ```math
 f(z)-(1-z)^\alpha\Lambda^\gamma\sum_{j<m}c_j\Lambda^{-j}
-=O\bigl(|1-z|^{\operatorname{Re}\alpha}\,|\Lambda^{\gamma-m}|\bigr)\qquad(z\to1\text{ in }\Delta),
+=O\bigl(|1-z|^{\mathrm{Re}\,\alpha}\,|\Lambda^{\gamma-m}|\bigr)\qquad(z\to1\text{ in }\Delta),
 ```
 
 then
 
 ```math
 [z^{n}]f=n^{-\alpha-1}(\log n)^\gamma\sum_{l<m}\frac{c'_l}{(\log n)^l}
-+O\bigl(n^{-\operatorname{Re}\alpha-1}(\log n)^{\operatorname{Re}\gamma-m}\bigr)
++O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma-m}\bigr)
 ```
 
 with
@@ -372,7 +372,7 @@ No hypothesis $\alpha,\gamma\notin\mathbb{N}$; the coefficients (in the paper �
 
 **Proof sketch.**
 
-As in the paper: replacing $\Lambda^{\gamma-j}$ by $\mathsf{L}^{\gamma-j}$ costs $O(|1-z|^{\operatorname{Re}\alpha+1}|\Lambda|^{\operatorname{Re}\gamma-j})$; the errors are transferred with Theorem 2, the main terms with Theorem 3A.
+As in the paper: replacing $\Lambda^{\gamma-j}$ by $\mathsf{L}^{\gamma-j}$ costs $O(|1-z|^{\mathrm{Re}\,\alpha+1}|\Lambda|^{\mathrm{Re}\,\gamma-j})$; the errors are transferred with Theorem 2, the main terms with Theorem 3A.
 
 **Literal form (3.22).**
 
@@ -390,8 +390,8 @@ then there is $h$ with $h(n)=O((\log n)^{-m})$ and
 \quad\text{for large }n,
 ```
 
-for all $\alpha,\gamma\in\mathbb{C}$. Proof: $|(1-z)^\alpha|\le e^{\pi|\operatorname{Im}\alpha|}|1-z|^{\operatorname{Re}\alpha}$ and $|\Lambda^\gamma|\,|\Lambda|^{-m}=|\Lambda^{\gamma-m}|$ lead to the hypothesis of Corollary 5; its error term is divided by $|n^{-\alpha-1}(\log n)^\gamma|
-=n^{-\operatorname{Re}\alpha-1}(\log n)^{\operatorname{Re}\gamma}$.
+for all $\alpha,\gamma\in\mathbb{C}$. Proof: $|(1-z)^\alpha|\le e^{\pi|\mathrm{Im}\,\alpha|}|1-z|^{\mathrm{Re}\,\alpha}$ and $|\Lambda^\gamma|\,|\Lambda|^{-m}=|\Lambda^{\gamma-m}|$ lead to the hypothesis of Corollary 5; its error term is divided by $|n^{-\alpha-1}(\log n)^\gamma|
+=n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma}$.
 
 ### Corollary 6
 
@@ -403,7 +403,7 @@ for all $\alpha,\gamma\in\mathbb{C}$. Proof: $|(1-z)^\alpha|\le e^{\pi|\operator
 
 ```math
 f(z)-(1-z)^\alpha\Lambda^\gamma(\log\Lambda)^\delta\sum_{j<m}c_j(\log\Lambda)^{-j}
-=O\bigl(|1-z|^{\operatorname{Re}\alpha}|\Lambda^\gamma|\,|(\log\Lambda)^{\delta-m}|\bigr),
+=O\bigl(|1-z|^{\mathrm{Re}\,\alpha}|\Lambda^\gamma|\,|(\log\Lambda)^{\delta-m}|\bigr),
 ```
 
 then
@@ -411,7 +411,7 @@ then
 ```math
 [z^{n}]f=\frac{n^{-\alpha-1}}{\Gamma(-\alpha)}(\log n)^\gamma(\log\log n)^\delta
 \sum_{j<m}\frac{c_j}{(\log\log n)^j}
-+O\bigl(n^{-\operatorname{Re}\alpha-1}(\log n)^{\operatorname{Re}\gamma}(\log\log n)^{\operatorname{Re}\delta-m}\bigr).
++O\bigl(n^{-\mathrm{Re}\,\alpha-1}(\log n)^{\mathrm{Re}\,\gamma}(\log\log n)^{\mathrm{Re}\,\delta-m}\bigr).
 ```
 
 **Deviations.**
@@ -420,7 +420,7 @@ No hypothesis $\alpha,\gamma\notin\mathbb{N}$; error in norm form.
 
 **Proof sketch.**
 
-Replace $\Lambda^\gamma(\log\Lambda)^{\delta-j}$ by $\mathsf{L}^\gamma\mathsf{LL}^{\delta-j}$ (error $O(|1-z|^{\operatorname{Re}\alpha+1}\cdots)$, `norm_cor6_diff`); transfer the error with Theorem 2; each main term with Theorem 3B for $M=1$, whose error $O((\log n)^{-1})$ is smaller than any power of $\log\log n$.
+Replace $\Lambda^\gamma(\log\Lambda)^{\delta-j}$ by $\mathsf{L}^\gamma\mathsf{LL}^{\delta-j}$ (error $O(|1-z|^{\mathrm{Re}\,\alpha+1}\cdots)$, `norm_cor6_diff`); transfer the error with Theorem 2; each main term with Theorem 3B for $M=1$, whose error $O((\log n)^{-1})$ is smaller than any power of $\log\log n$.
 
 **Literal form (3.23).**
 
@@ -504,7 +504,7 @@ This is not stated in the paper; §4.2 only remarks that slowly varying function
 
 Choose $\varphi=\pi/3$ and $u_0$ large.
 
-- (V1): for $|\operatorname{Arg}(u-u_0)|\le\pi-\varphi$ we have $\cos\operatorname{Arg}(u-u_0)\ge-\frac12$, hence $|u|^2\ge(|u-u_0|-u_0/2)^2+\frac34u_0^2$, so $|u|\ge u_0/2$; moreover $u$ does not lie on $(-\infty,0]$. For $u_0\ge2e^2$ we get $\operatorname{Re}\log u\ge2$, so $\log u$ and $\log\log u$ lie in the slit plane; $L$ is analytic and $\neq0$ there.
+- (V1): for $|\mathrm{Arg}(u-u_0)|\le\pi-\varphi$ we have $\cos\mathrm{Arg}(u-u_0)\ge-\frac12$, hence $|u|^2\ge(|u-u_0|-u_0/2)^2+\frac34u_0^2$, so $|u|\ge u_0/2$; moreover $u$ does not lie on $(-\infty,0]$. For $u_0\ge2e^2$ we get $\mathrm{Re}\,\log u\ge2$, so $\log u$ and $\log\log u$ lie in the slit plane; $L$ is analytic and $\neq0$ there.
 
 - (V2): if $\log v=\ell(1+x)$ with $\ell=\log u\ge e$ real and $|x|\le\frac13$, then $L(v)/L(u)=\exp(\gamma D_1+\delta D_2)$ with $D_1=\log(1+x)$, $D_2=\log(1+D_1/\log\ell)$, so $|L(v)/L(u)-1|\le2K|x|$, $K=\frac32|\gamma|+\frac94|\delta|$ (`Lcc_ratio_le`). For $v=ue^{i\theta}$ we have $x=i\theta/\ell$, for $v=u\log^2u$ we have $x=2\log\ell/\ell$; both are $\le(\pi+2\log\log u)/\log u\to0$. As $\varepsilon(u)$ we take $2K(\pi+2\log\log u)/\log u+1/u$.
 
@@ -520,7 +520,7 @@ Choose $\varphi=\pi/3$ and $u_0$ large.
 
 ```math
 [z^{n}]f=\sum_{j<J}\ \sum_{k<J-j}\frac{c_j\,e_k(\beta+j)}{\Gamma(-\beta-j)}\,n^{-\beta-j-k-1}
-+O\bigl(n^{-\operatorname{Re}\beta-J-1}\bigr).
++O\bigl(n^{-\mathrm{Re}\,\beta-J-1}\bigr).
 ```
 
 **Remark.**
@@ -529,7 +529,7 @@ The paper says this form is “directly covered by Corollary 4 and (2.27c)”; a
 
 **Proof.**
 
-Taylor expansion $h(1-s)=\sum_{j<J}c_js^j+s^JR(s)$ with $R$ analytic (iterated `dslope`), hence $f(z)=\sum_{j<J}c_j(1-z)^{\beta+j}+O(|1-z|^{\operatorname{Re}\beta+J})$ in $\Delta$; then `corollary3_expansion`.
+Taylor expansion $h(1-s)=\sum_{j<J}c_js^j+s^JR(s)$ with $R$ analytic (iterated `dslope`), hence $f(z)=\sum_{j<J}c_j(1-z)^{\beta+j}+O(|1-z|^{\mathrm{Re}\,\beta+J})$ in $\Delta$; then `corollary3_expansion`.
 
 ### Example (1.1): 2-regular graphs
 
