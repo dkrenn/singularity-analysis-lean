@@ -4,7 +4,7 @@
 version: "v0.4"
 
 project:
-  name: "Singularity analysis of generating functions (Flajolet–Odlyzko 1990)"
+  name: "Lean formalization of “Singularity analysis of generating functions” (Flajolet–Odlyzko 1990)"
   description: >-
     A complete Lean 4 / Mathlib formalization of the main results of P. Flajolet and
     A. Odlyzko, "Singularity analysis of generating functions" (SIAM J. Discrete Math. 3
@@ -21,6 +21,7 @@ project:
     3B and Corollaries 5, 6 are proved for all complex exponents, without the paper's
     integrality exclusions; two misprints of the paper (in Proposition 1 and Theorem 3B)
     are corrected. All proofs are complete and use only the standard axioms.
+    See the repository README at the GitHub-project for a detailed overview.
   authors:
     - "Daniel Krenn"
   license: "Apache-2.0"
@@ -59,7 +60,18 @@ sources:
       Used for the reading of Theorem 4 (Note VI.10, p. 392, "Transfer of large negative
       exponents", with the hypothesis required in the whole open unit disc).
     license: "unknown"
-
+  - title: "GitHub: singularity-analysis-lean"
+    authors:
+      - "Daniel Krenn"
+    id: "https://github.com/dkrenn/singularity-analysis-lean"
+    type: "repository"
+    location: "GitHub"
+    relationship: "other"
+    note: >-
+      The public repository of this formalization: Lean project, README with the
+      correspondence to the paper (results, Lean names, deviations, proof sketches) and
+      this metadata file.
+    license: "Apache-2.0"
 status:
   scope: >-
     Formalized: Proposition 1 (with the λ_{k,l} defined literally as
@@ -92,12 +104,12 @@ automation:
       framework: "Claude (Anthropic), agentic session in the claude.ai app"
       tool_setup: >-
         An AI agent wrote all Lean code (definitions, statements and proofs) in a Linux
-        workspace with Lean 4.36.0, Mathlib v4.36.0 and lake, compiling after every step,
-        and wrote the README describing the correspondence with the paper. The human author chose the scope,
-        decided how to read ambiguous or incorrect statements of the paper (for example the
-        uniform reading of Theorem 4 and the corrected signs in Proposition 1 and Theorem
-        3B), asked for generalizations and for proofs along the paper's own lines, and
-        directed the publication layout.
+        workspace with Lean 4.36.0, Mathlib v4.36.0 and lake, compiling after every step, and
+        wrote the README describing the correspondence with the paper. The human author chose
+        the scope, decided how to read ambiguous or incorrect statements of the paper (for
+        example the uniform reading of Theorem 4 and the corrected signs in Proposition 1 and
+        Theorem 3B), asked for generalizations and for proofs along the paper's own lines,
+        and directed the publication layout.
       cost:
         wall_time: "about six days (2026-11-30 to 2026-12-05) of an interactive session"
         spend_usd: "subscription-based"
@@ -136,17 +148,15 @@ fidelity:
     in (6.2a) (1-z) should be (1-φz); (6.4a) and (6.4b) disagree in the error exponent.
 
 review:
-  status: "self-assessed"
-  reviewers:
-    - "none"
+  status: "author-verified"
   notes: >-
-    No independent human review of the Lean code. The author directed the work, decided
-    the formulation of statements where the paper is ambiguous or incorrect, and reviewed
-    the README, which lists for every result of
-    the paper the corresponding Lean declarations and all deviations. All proofs are
-    machine-checked without sorry; #print axioms shows only propext, Classical.choice and
-    Quot.sound for all 71 main theorems; Comparator certifies that the library proves the
-    25 statements of Challenge.lean from Mathlib-only definitions.
+    Daniel Krenn (author) read Challenge.lean and checked each of its 25 statements and all
+    definitions it uses against the paper; the deviations found are listed under
+    fidelity.divergences and in the README. There was no review by a person other than the
+    author, and the Lean proofs were not reviewed by a human. All proofs are machine-checked
+    without sorry; #print axioms shows only propext, Classical.choice and Quot.sound for all
+    71 main theorems; Comparator certifies that the library proves the 25 statements of
+    Challenge.lean from Mathlib-only definitions.
 
 alignment:
   namespace: "SingularityAnalysis"
