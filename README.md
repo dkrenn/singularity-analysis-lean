@@ -51,22 +51,28 @@ deviations, is documented below and in `lean/formalization.yaml`.
 
 ## Conventions of the formalization
 
-- **Coefficients:** $`[z^{n}]f := f^{(n)}(0)/n!`$ (`coeff` in `Basic.lean`), for every $`f\colon\mathbb{C}\to\mathbb{C}`$; for $`f`$ analytic at $`0`$ this is the Taylor coefficient.
+**Coefficients:** for every $`f\colon\mathbb{C}\to\mathbb{C}`$ (`coeff` in `Basic.lean`),
 
-- **$`\Delta`$-domain:** open, $`\Delta(\varphi,\eta)=\{z : |z|\lt1+\eta,\ (\mathrm{Re}\,z-1)\sin\varphi\lt|\mathrm{Im}\,z|\cos\varphi\}`$ (`Delta`); this is the same as $`\{|z|\lt1+\eta,\ z\neq1,\ |\mathrm{Arg}(z-1)|\gt\varphi\}`$ (`mem_Delta_iff_arg`). The hypothesis is always $`\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)`$ with $`0\lt\varphi\lt\pi/2`$, $`\eta\gt0`$. The paper requires analyticity on the closed set $`\Delta\setminus\{1\}`$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
+```math
+[z^{n}]f := \frac{f^{(n)}(0)}{n!};
+```
 
-- **Asymptotics:** $`f\ \texttt{=O[}\mathcal N\texttt{[Delta}\;\varphi\;\eta\texttt{] 1]}\ g`$ means $`f=O(g)`$ as $`z\to1`$ in $`\Delta`$; `=O[atTop]`, `=o[atTop]`, `~[atTop]` as $`n\to\infty`$.
+for $`f`$ analytic at $`0`$ this is the Taylor coefficient.
 
-- **Logarithms, powers:** principal branches (Mathlib `Complex.log`, `cpow`). In Theorems 3A/3B, as in the paper, the factors
+**$`\Delta`$-domain:** open, $`\Delta(\varphi,\eta)=\{z : |z|\lt1+\eta,\ (\mathrm{Re}\,z-1)\sin\varphi\lt|\mathrm{Im}\,z|\cos\varphi\}`$ (`Delta`); this is the same as $`\{|z|\lt1+\eta,\ z\neq1,\ |\mathrm{Arg}(z-1)|\gt\varphi\}`$ (`mem_Delta_iff_arg`). The hypothesis is always $`\texttt{DifferentiableOn}\;\mathbb{C}\;f\;(\texttt{Delta}\;\varphi\;\eta)`$ with $`0\lt\varphi\lt\pi/2`$, $`\eta\gt0`$. The paper requires analyticity on the closed set $`\Delta\setminus\{1\}`$; the formalized hypothesis is therefore weaker, and the theorems are (slightly) stronger.
 
-  ```math
-  \mathsf{L}(z)=\frac1z\log\frac1{1-z}\quad(\texttt{logFactor}),\qquad
-  \mathsf{LL}(z)=\frac1z\log\Bigl(\frac1z\log\frac1{1-z}\Bigr)\quad(\texttt{logLogFactor})
-  ```
+**Asymptotics:** $`f\ \texttt{=O[}\mathcal N\texttt{[Delta}\;\varphi\;\eta\texttt{] 1]}\ g`$ means $`f=O(g)`$ as $`z\to1`$ in $`\Delta`$; `=O[atTop]`, `=o[atTop]`, `~[atTop]` as $`n\to\infty`$.
 
-  are used; they are analytic at $`0`$ (extended continuously at $`z=0`$).
+**Logarithms, powers:** principal branches (Mathlib `Complex.log`, `cpow`). In Theorems 3A/3B, as in the paper, the factors
 
-- **Notation:** $`G_k(\alpha)=\frac{d^k}{ds^k}\frac1{\Gamma(-s)}\big|_{s=\alpha}`$ (`gammaDerivCoeff`), $`\binom{\gamma}{k}`$ for complex $`\gamma`$ (`cchoose`), $`L(u)=(\log u)^\gamma(\log\log u)^\delta`$ on $`\mathbb{C}`$ (`Lc`) resp. on $`\mathbb{R}`$ (`Lr`). In Mathlib, $`\Gamma`$ equals $`0`$ at the poles $`0,-1,-2,\dots`$; hence $`1/\Gamma(-\alpha)=0`$ for $`\alpha\in\mathbb{N}`$, as it should be mathematically.
+```math
+\mathsf{L}(z)=\frac1z\log\frac1{1-z}\quad(\texttt{logFactor}),\qquad
+\mathsf{LL}(z)=\frac1z\log\Bigl(\frac1z\log\frac1{1-z}\Bigr)\quad(\texttt{logLogFactor})
+```
+
+are used; they are analytic at $`0`$ (extended continuously at $`z=0`$).
+
+**Notation:** $`G_k(\alpha)=\frac{d^k}{ds^k}\frac1{\Gamma(-s)}\big|_{s=\alpha}`$ (`gammaDerivCoeff`), $`\binom{\gamma}{k}`$ for complex $`\gamma`$ (`cchoose`), $`L(u)=(\log u)^\gamma(\log\log u)^\delta`$ on $`\mathbb{C}`$ (`Lc`) resp. on $`\mathbb{R}`$ (`Lr`). In Mathlib, $`\Gamma`$ equals $`0`$ at the poles $`0,-1,-2,\dots`$; hence $`1/\Gamma(-\alpha)=0`$ for $`\alpha\in\mathbb{N}`$, as it should be mathematically.
 
 ## Section 2 of the paper: the basic transfer theorem
 
