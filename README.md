@@ -84,6 +84,8 @@ are used; they are analytic at $`0`$ (extended continuously at $`z=0`$).
 
 (2.1) is formalized exactly, $`[z^{n}](1-z)^\alpha=\prod_{j\lt n}(j-\alpha)/n!`$.
 
+The leading term $`n^{\alpha+1}[z^{n}](1-z)^\alpha\to1/\Gamma(-\alpha)`$ (`tendsto_coeff_one_sub_cpow`) is proved directly from (2.1) and Euler’s limit formula for $`\Gamma`$ (see Theorem 3A); it is the starting point of the identification of the Hankel integrals, from which Proposition 1 and (2.2) follow.
+
 **Equation (2.2).** For all $`\alpha\in\mathbb{C}`$,
 
 ```math
@@ -127,7 +129,7 @@ with $`e_0=1`$. Moreover $`[v^k]\,e^t(1+vt)^{-1-1/v}=\sum_{l=k}^{2k}\lambda_{k,l
 
 **Proof sketch (as in the paper, §3, (3.20)–(3.21)).**
 
-Cauchy’s formula on a Hankel-type contour, substitution $`z=1+t/n`$: $`n^{\alpha+1}[z^{n}](1-z)^\alpha=\frac1{2\pi i}\int(-t)^\alpha(1+t/n)^{-n-1}\,dt`$. Decomposition $`e^t(1+t/n)^{-n-1}=\exp\bigl(tA(t/n)\bigr)/(1+t/n)`$ with $`A(u)=1-\log(1+u)/u`$; hence $`[v^k]`$ is a polynomial in $`t`$ of degree between $`k`$ and $`2k`$ (`coeffV_eq`). Uniform remainder in $`1/n`$ by Cauchy estimates in $`v`$ on the circle of radius $`1/(4(1+|t|)^2)`$ (`norm_lamGen_sub_le`). Termwise integration with the Hankel formula $`\frac1{2\pi i}\int(-t)^{\alpha}t^le^{-t}\,dt=(-1)^l/\Gamma(-\alpha-l) =(\alpha+1)\cdots(\alpha+l)/\Gamma(-\alpha)`$ (`inv_Gamma_neg_add_nat`).
+Cauchy’s formula on a Hankel-type contour, substitution $`z=1+t/n`$: $`n^{\alpha+1}[z^{n}](1-z)^\alpha=\frac1{2\pi i}\int(-t)^\alpha(1+t/n)^{-n-1}\,dt`$. Decomposition $`e^t(1+t/n)^{-n-1}=\exp\bigl(tA(t/n)\bigr)/(1+t/n)`$ with $`A(u)=1-\log(1+u)/u`$; hence $`[v^k]`$ is a polynomial in $`t`$ of degree between $`k`$ and $`2k`$ (`coeffV_eq`). Uniform remainder in $`1/n`$ by Cauchy estimates in $`v`$ on the circle of radius $`1/(4(1+|t|)^2)`$ (`norm_lamGen_sub_le`). Termwise integration with the Hankel formula $`\frac1{2\pi i}\int(-t)^{\alpha}t^le^{-t}\,dt=(-1)^l/\Gamma(-\alpha-l)`$, i.e. the case $`k=0`$ of the Hankel formula of Theorem 3A, $`I_0(\alpha+l)=1/\Gamma(-\alpha-l)`$ (`hankel_zero_eq`), together with the identity $`(-1)^l/\Gamma(-\alpha-l)=(\alpha+1)\cdots(\alpha+l)/\Gamma(-\alpha)`$ (`inv_Gamma_neg_add_nat`).
 
 ### Theorem 1 ($`O`$-transfer)
 
@@ -160,7 +162,7 @@ The paper integrates over a circle of radius $`1/n`$ around $`1`$, two rays and 
 
 ### Corollary 2 ($`\sim`$-transfer)
 
-**Lean:** `transfer_sim_littleO`, `transfer_isEquivalent`; complex: `transfer_sim_littleO_complex`, `transfer_isEquivalent_complex`. **File:** `Corollaries.lean`, `ComplexAlpha.lean`.
+**Lean:** `transfer_sim_littleO`, `transfer_isEquivalent`, `coeff_one_sub_cpow_sub_isLittleO`; complex: `transfer_sim_littleO_complex`, `transfer_isEquivalent_complex`, `coeff_one_sub_cpow_sub_isLittleO_complex`. **File:** `Corollaries.lean`, `ComplexAlpha.lean`.
 
 **Status:** proved; statement reformulated.
 
@@ -176,7 +178,7 @@ The two cases of the paper ($`\alpha\notin\mathbb{N}`$: $`\sim`$; $`\alpha\in\ma
 
 **Proof.**
 
-Corollary 1 applied to $`f-K(1-z)^\alpha`$, together with the leading term of (2.2).
+Corollary 1 applied to $`f-K(1-z)^\alpha`$ gives $`[z^{n}]f-K\,[z^{n}](1-z)^\alpha=o(n^{-\alpha-1})`$. The leading term of $`[z^{n}](1-z)^\alpha`$ comes from `coeff_one_sub_cpow_sub_isLittleO` (complex $`\alpha`$: `coeff_one_sub_cpow_sub_isLittleO_complex`), i.e. $`[z^{n}](1-z)^\alpha=n^{-\alpha-1}/\Gamma(-\alpha)+o(n^{-\alpha-1})`$; this is the limit `tendsto_coeff_one_sub_cpow` (derived from the exact formula (2.1) and Euler’s limit formula, see Theorem 3A) multiplied by $`n^{-\alpha-1}`$. For $`\alpha\in\mathbb{N}`$ both $`1/\Gamma(-\alpha)`$ and, for $`n\gt\alpha`$, $`[z^{n}](1-z)^\alpha`$ vanish, so (i) reads $`[z^{n}]f=o(n^{-\alpha-1})`$. (ii) follows from (i), since $`K/\Gamma(-\alpha)\neq0`$.
 
 ### Corollary 3 ($`\Sigma`$-transfer)
 
@@ -288,7 +290,7 @@ The proof with the paper’s contour: given $`\varepsilon\gt0`$, the $`o`$-hypot
 
 **Proof sketch.**
 
-As in the paper (Cauchy’s formula, Hankel contour, (3.13)–(3.17)), with the following changes: contour with corner $`P_n=1-1/n+(1+i)/4`$ (edges with fixed directions $`(1\pm i)/4`$), splitting at $`r=\log n`$ instead of $`\log^2n`$, uniform remainder estimate for $`(1-\log(-t)/\log n)^\gamma`$ (`exists_binomial_remainder`). The Hankel formula $`G_k=\frac1{2\pi i}\int_H(-t)^\alpha\log^k(-t)e^{-t}dt`$ is not proved separately: the case $`\gamma=0`$ gives $`n^{\alpha+1}[z^{n}](1-z)^\alpha\to I_0(\alpha)`$, the leading term of (2.2) gives $`\to1/\Gamma(-\alpha)`$; differentiation under the integral sign gives $`I_k=\partial_\alpha^kI_0=G_k`$.
+As in the paper (Cauchy’s formula, Hankel contour, (3.13)–(3.17)), with the following changes: contour with corner $`P_n=1-1/n+(1+i)/4`$ (edges with fixed directions $`(1\pm i)/4`$), splitting at $`r=\log n`$ instead of $`\log^2n`$, uniform remainder estimate for $`(1-\log(-t)/\log n)^\gamma`$ (`exists_binomial_remainder`). The Hankel formula $`G_k=\frac1{2\pi i}\int_H(-t)^\alpha\log^k(-t)e^{-t}dt`$ is not proved separately. For $`\gamma=0`$ the raw form of Theorem 3A gives $`n^{\alpha+1}[z^{n}](1-z)^\alpha\to I_0(\alpha)`$. Independently, `tendsto_coeff_one_sub_cpow` (`Binomial.lean`) gives $`n^{\alpha+1}[z^{n}](1-z)^\alpha\to1/\Gamma(-\alpha)`$: with $`s=-\alpha`$, the exact formula (2.1) (`coeff_one_sub_cpow`) gives $`n^{\alpha+1}[z^{n}](1-z)^\alpha=n^{1-s}\prod_{j\lt n}(s+j)/n!=\frac{n}{s+n}\cdot\frac1{\Gamma_n(s)}`$ with Euler’s sequence $`\Gamma_n(s)=n^s\,n!/\prod_{j\le n}(s+j)`$ (Mathlib `GammaSeq`), and Euler’s limit formula $`\Gamma_n(s)\to\Gamma(s)`$ (`GammaSeq_tendsto_Gamma`) gives the claim for $`\alpha\notin\mathbb{N}`$. For $`\alpha\in\mathbb{N}`$ the product contains the factor $`\alpha-\alpha=0`$ as soon as $`n\gt\alpha`$, so the coefficients vanish eventually, and $`1/\Gamma(-\alpha)=0`$. Uniqueness of limits gives $`I_0(\alpha)=1/\Gamma(-\alpha)`$ (`hankel_zero_eq`); differentiation under the integral sign gives $`I_k=\partial_\alpha^kI_0=G_k`$ (`hankel_eq_gammaDerivCoeff`). Proposition 1 and (2.2) are proved afterwards from this identification and are not used here.
 
 **Literal form.**
 

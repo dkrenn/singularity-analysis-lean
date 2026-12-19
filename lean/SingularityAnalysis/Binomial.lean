@@ -117,9 +117,12 @@ theorem coeff_one_sub_cpow (α : ℂ) (n : ℕ) :
   rw [iteratedDeriv_one_sub_cpow α n (mem_ball_self one_pos)]
   simp
 
-/-- **Proposition 1, leading term.**  For every complex `α`,
-`[zⁿ](1 - z)^α · n^{α+1} → 1/Γ(-α)`; i.e. `[zⁿ](1 - z)^α ∼ n^{-α-1}/Γ(-α)` for `α ∉ ℕ`, while
-for `α ∈ ℕ` the coefficients eventually vanish (and `1/Γ(-α) = 0`). -/
+/-- **Leading term of (2.1)**, via Euler's limit formula (independent of Proposition 1).
+For every complex `α`, `[zⁿ](1 - z)^α · n^{α+1} → 1/Γ(-α)`; i.e.
+`[zⁿ](1 - z)^α ∼ n^{-α-1}/Γ(-α)` for `α ∉ ℕ`, while for `α ∈ ℕ` the coefficients eventually
+vanish (and `1/Γ(-α) = 0`). Proof: the exact formula `coeff_one_sub_cpow` and
+`GammaSeq_tendsto_Gamma`. This limit identifies the Hankel integral `hankel α 0`
+(`hankel_zero_eq`), on which Proposition 1 and (2.2) rest. -/
 theorem tendsto_coeff_one_sub_cpow (α : ℂ) :
     Tendsto (fun n : ℕ => coeff (fun z : ℂ => (1 - z) ^ α) n * (n : ℂ) ^ (α + 1)) atTop
       (𝓝 (Gamma (-α))⁻¹) := by

@@ -9,9 +9,12 @@ project:
     A complete Lean 4 / Mathlib formalization of the main results of P. Flajolet and
     A. Odlyzko, "Singularity analysis of generating functions" (SIAM J. Discrete Math. 3
     (1990), 216–240), the foundation of the transfer method of analytic combinatorics.
-    If f is analytic in a Δ-domain at 1 and f(z) = O(|1-z|^α), o(|1-z|^α) or
-    f(z) ∼ K(1-z)^α as z → 1 in that domain, then its Taylor coefficients satisfy
-    [zⁿ]f = O(n^{-α-1}), o(n^{-α-1}) or ∼ K n^{-α-1}/Γ(-α) (Theorem 1, Corollaries 1–3).
+    If f is analytic in a Δ-domain at 1 and f(z) = O(|1-z|^α) or o(|1-z|^α) as z → 1 in
+    that domain, then its Taylor coefficients satisfy [zⁿ]f = O(n^{-α-1}) or o(n^{-α-1}),
+    respectively (Theorem 1, Corollary 1). If f(z) = K(1-z)^α + o(|1-z|^α), then
+    [zⁿ]f = K n^{-α-1}/Γ(-α) + o(n^{-α-1}); for K ≠ 0 and α ∉ {0, 1, 2, …} this means
+    [zⁿ]f ∼ K n^{-α-1}/Γ(-α), while for α ∈ {0, 1, 2, …} it means [zⁿ]f = o(n^{-α-1}),
+    since 1/Γ(-α) = 0 (Corollary 2); Corollary 3 covers finite sums of such terms.
     Also formalized are the full asymptotic expansion of [zⁿ](1-z)^α (Proposition 1 and
     equation (2.2)), the extension to the scale (1-z)^α (log 1/(1-z))^γ
     (log log 1/(1-z))^δ (Theorem 2, Corollary 4), the complete asymptotic expansions of
