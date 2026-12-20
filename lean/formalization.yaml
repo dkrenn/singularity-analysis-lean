@@ -24,7 +24,8 @@ project:
     3B and Corollaries 5, 6 are proved for all complex exponents, without the paper's
     integrality exclusions; two misprints of the paper (in Proposition 1 and Theorem 3B)
     are corrected. All proofs are complete and use only the standard axioms.
-    See the repository README at the GitHub-project for a detailed overview.
+    See the repository README at
+    https://github.com/dkrenn/singularity-analysis-lean for a detailed overview.
   authors:
     - "Daniel Krenn"
   license: "Apache-2.0"
